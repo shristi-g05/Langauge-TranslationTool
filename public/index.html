@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherTranslate - Premium AI Language Translator</title>
+  <meta name="description" content="Translate text seamlessly across multiple languages with AetherTranslate. Features text-to-speech, voice typing, custom themes, translation history, and professional API support.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Gradients -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 8 6 6 6-6"/>
+          <path d="m4 14 6-6 8 8"/>
+          <path d="M2 5h20M2 19h20"/>
+        </svg>
+        <h1 class="logo-title">Aether<span>Translate</span></h1>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <!-- History Toggle -->
+        <button id="history-toggle-btn" class="icon-btn" aria-label="Toggle history panel" title="View translation history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5M12 7v5l4 2"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="translator-workspace">
+      <!-- Left Panel: Source Text -->
+      <section class="card source-card">
+        <div class="card-header">
+          <!-- Custom Dropdown Selector -->
+          <div class="custom-select-container" id="source-select-container">
+            <button class="custom-select-trigger" id="source-select-trigger" aria-haspopup="listbox">
+              <span class="selected-value">Auto Detect</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="custom-select-options-box" role="listbox">
+              <div class="search-box-container">
+                <input type="text" class="dropdown-search" placeholder="Search language..." aria-label="Search source language">
+              </div>
+              <ul class="custom-options-list" id="source-options-list">
+                <!-- Javascript populated options -->
+              </ul>
+            </div>
+          </div>
+          
+          <div class="counter-display" id="char-counter">0 / 5000</div>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea id="source-text-area" placeholder="Enter or paste text here to translate..." maxlength="5000" aria-label="Text to translate"></textarea>
+          <button id="clear-text-btn" class="inline-action-btn hidden" aria-label="Clear source text" title="Clear text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="card-footer">
+          <div class="footer-tools">
+            <!-- Speech Recognition / Voice typing -->
+            <button id="voice-input-btn" class="action-icon-btn" aria-label="Start voice input" title="Voice typing">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+              </svg>
+            </button>
+            <!-- Source Text Read Aloud -->
+            <button id="source-speak-btn" class="action-icon-btn" aria-label="Read source text aloud" title="Read text aloud">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mid-Control: Swap Buttons -->
+      <div class="middle-controls">
+        <button id="swap-languages-btn" class="swap-btn" aria-label="Swap source and target languages" title="Swap languages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m17 3 4 4-4 4M21 7H3M7 21l-4-4 4-4M3 17h18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right Panel: Target/Translated Text -->
+      <section class="card target-card">
+        <div class="card-header">
+          <!-- Custom Dropdown Selector -->
+          <div class="custom-select-container" id="target-select-container">
+            <button class="custom-select-trigger" id="target-select-trigger" aria-haspopup="listbox">
+              <span class="selected-value">Spanish</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="custom-select-options-box" role="listbox">
+              <div class="search-box-container">
+                <input type="text" class="dropdown-search" placeholder="Search language..." aria-label="Search target language">
+              </div>
+              <ul class="custom-options-list" id="target-options-list">
+                <!-- Javascript populated options -->
+              </ul>
+            </div>
+          </div>
+          
+          <span class="provider-badge" id="provider-badge">Free API</span>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea id="target-text-area" readonly placeholder="Translation will appear here..." aria-label="Translated output"></textarea>
+          
+          <!-- Loading overlay -->
+          <div class="loading-overlay" id="loading-overlay">
+            <div class="loading-indicator">
+              <div class="spinner-dot"></div>
+              <div class="spinner-dot"></div>
+              <div class="spinner-dot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="footer-tools">
+            <!-- TTS / Read Aloud -->
+            <button id="target-speak-btn" class="action-icon-btn" aria-label="Read translation aloud" title="Read translation aloud">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+            </button>
+            <!-- Copy Clipboard -->
+            <button id="copy-clipboard-btn" class="action-icon-btn" aria-label="Copy to clipboard" title="Copy translation">
+              <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <!-- Check icon for feedback -->
+              <svg class="check-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span class="tooltip" id="copy-tooltip">Copied!</span>
+            </button>
+            <!-- Save/Favorite -->
+            <button id="star-translation-btn" class="action-icon-btn" aria-label="Save to history" title="Save to history">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+          </div>
+
+          <button id="translate-action-btn" class="primary-btn">
+            <span>Translate</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Drawer: Translation History Sidebar -->
+    <aside class="history-sidebar" id="history-sidebar">
+      <div class="sidebar-header">
+        <h2>Recent Translations</h2>
+        <div class="sidebar-actions">
+          <button id="clear-history-btn" class="text-action-btn">Clear All</button>
+          <button id="close-sidebar-btn" class="icon-btn" aria-label="Close history panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="history-list-wrapper" id="history-list-wrapper">
+        <ul class="history-items-list" id="history-items-list">
+          <!-- Javascript dynamically creates list items -->
+          <li class="empty-history-placeholder">No history found. Translated items you star will appear here.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Error/Notification Popup -->
+    <div class="notification-toast" id="notification-toast">
+      <div class="toast-content">
+        <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4M12 16h.01"/>
+        </svg>
+        <span id="toast-message">Something went wrong.</span>
+      </div>
+      <button class="toast-close" id="toast-close-btn">&times;</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 AetherTranslate. Empowered by Premium Multi-Provider Language Cloud Nodes.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
